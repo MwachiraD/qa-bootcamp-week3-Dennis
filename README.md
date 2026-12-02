@@ -12,6 +12,12 @@ This is your starting point for Week 3. Create your own copy with **Use this tem
 | `src/` | Code you will test: `chatbot/` (a returns-policy chatbot) and `agent/` (a customer-support agent). Treat both as black boxes: test them through their functions and don't read their code. |
 | `tests/` | Your pytest tests. `test_setup.py` checks your environment is ready. |
 
+## Week 3 Day 12
+
+- `sql/data-quality.sql` contains checks for orphaned records, duplicate customer emails, invalid quantities or stock, and orders without items.
+- `python_basics/` contains practice scripts covering Python variables, collections, functions, and classes.
+- `src/profile_validator.py` checks whether a user's profile settings enable notifications.
+
 ## You need
 
 Python 3.9 or newer. Check with `python3 --version` (on Windows: `python --version`).
