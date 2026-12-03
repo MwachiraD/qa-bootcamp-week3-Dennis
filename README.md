@@ -62,3 +62,54 @@ You should see `1 passed`. Because `pytest.ini` puts `src` on the path, your tes
 from chatbot import ask, all_answers
 from agent import run_agent
 ```
+
+## Week 3 – Day 13: Pytest and API Testing
+
+### What I worked on
+
+- Practised pytest fundamentals, assertions, and parametrized tests.
+- Tested a Python profile notification validator against valid and invalid inputs.
+- Used Python Requests to test the Practice Software Testing API.
+- Created cart API tests covering product addition and missing quantity validation.
+- Implemented a pytest fixture to create carts and automatically delete them during teardown, including when a test fails.
+- Created a read-only SQLite fixture for database testing.
+- Automated two database data-quality checks.
+
+### Test coverage
+
+| Test file | Coverage |
+|---|---|
+| `tests/test_pytest_basics.py` | Pytest fundamentals |
+| `tests/test_profile_validator.py` | Profile validator test cases |
+| `tests/test_api.py` | Products API response |
+| `tests/test_cart.py` | Cart creation, product addition, validation and cleanup |
+| `tests/test_shop_data.py` | Orphan orders and duplicate customer emails |
+
+### Running the tests
+
+Run all tests:
+
+```bash
+pytest -v
+```
+
+Run API tests:
+
+```bash
+pytest -v tests/test_api.py tests/test_cart.py
+```
+
+Run database data-quality tests:
+
+```bash
+pytest -v tests/test_shop_data.py
+```
+
+### Known data-quality failures
+
+Two database tests are expected to fail against the supplied database:
+
+1. **Orphan orders:** 3 orders reference customer IDs that do not exist.
+2. **Duplicate customer emails:** 2 duplicate email groups affect 4 customer records.
+
+These failures expose existing database data-integrity problems rather than errors in the test queries.
