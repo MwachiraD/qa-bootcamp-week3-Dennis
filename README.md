@@ -113,3 +113,16 @@ Two database tests are expected to fail against the supplied database:
 2. **Duplicate customer emails:** 2 duplicate email groups affect 4 customer records.
 
 These failures expose existing database data-integrity problems rather than errors in the test queries.
+## Running Tests
+
+Run the regression tests in the `tests/` directory:
+
+```bash
+pytest
+```
+
+Run today's experiments separately:
+
+```bash
+pytest experiments/
+```
