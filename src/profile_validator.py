@@ -6,6 +6,11 @@ user4 = {
     "username": "Invalid User",
     "settings": "notifications enabled"
 }
+user5 = {
+    "id": 5,
+    "username": "Null Settings",
+    "settings": None
+}
 
 
 
@@ -23,3 +28,4 @@ if __name__ == "__main__":
     print(f"{user2['username']} is notified: {is_notified(user2)}")
     print(f"{user3['username']} is notified: {is_notified(user3)}")
     print(f"{user4['username']} is notified: {is_notified(user4)}")
+    print(f"{user5['username']} is notified: {is_notified(user5)}")
