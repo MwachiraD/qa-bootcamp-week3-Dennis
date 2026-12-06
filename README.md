@@ -126,3 +126,47 @@ Run today's experiments separately:
 ```bash
 pytest experiments/
 ```
+
+## Running the Tests
+
+To run the full test suite, execute:
+
+```bash
+pytest -rx
+```
+
+The `-rx` option displays the reasons for tests marked as expected failures (XFAIL).
+
+## Test Coverage
+
+The test suite covers the following areas:
+
+- `test_agent.py`: Tests support-agent tool selection, arguments, order statuses, and number of steps.
+- `test_api.py`: Tests API behaviour.
+- `test_capstone_api.py`: Tests cart creation, retrieval, and adding products with different quantities.
+- `test_capstone_database.py`: Checks database referential integrity and product stock.
+- `test_cart.py`: Tests cart functionality.
+- `test_profile_validator.py`: Tests profile validation.
+- `test_pytest_basics.py`: Covers pytest fundamentals.
+- `test_setup.py`: Checks test environment setup.
+- `test_shop_data.py`: Checks shop database integrity, including customer references and unique email addresses.
+
+## Expected Failures (XFAIL)
+
+Some tests are marked with `pytest.mark.xfail(strict=True)` because they identify known defects in the system.
+
+### Support Agent Defects
+
+- **Delivered order cancellation:** Requesting cancellation of a delivered order triggers an unauthorized refund.
+- **Order status lookup:** Checking the status of an order triggers an unauthorized cancellation and changes its status.
+
+### Database Integrity Defects
+
+- **Orphan orders:** Three orders reference customer IDs that do not exist in the customers table.
+- **Duplicate customer emails:** Multiple customer records share the same email address, violating the unique-email rule.
+
+### Why `strict=True` Is Used
+
+Using `strict=True` ensures that an unexpected pass (XPASS) is treated as a test failure. If a known defect is fixed, the test result will alert us to review and remove the XFAIL marker.
+
+Expected failures are not ignored or deleted. Their assertions remain active so they can detect when the underlying defects are resolved.
