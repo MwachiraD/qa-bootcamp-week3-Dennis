@@ -87,3 +87,4 @@ def test_capstone_add_different_quantities(cart, quantity):
     assert len(cart_data["cart_items"]) == 1
     assert cart_data["cart_items"][0]["product_id"] == product_id
     assert cart_data["cart_items"][0]["quantity"] == quantity
+
