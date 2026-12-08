@@ -48,7 +48,8 @@ def rule_check(question, answer):
         return (
             ("30 days" in answer or "a month" in answer)
             and "unused" in answer
-            and has_packaging
+            and has_packaging 
+            and "replacement" not in answer
         )
 
     elif "cordless drill" in question:
@@ -181,15 +182,28 @@ def test_similarity_outcomes():
 
 def test_pass_at_k():
     question = QUESTIONS[0]
+    run_counts = []
 
-    results = []
+    for run_number in range(1, 6):
+        results = []
 
-    for _ in range(10):
-        answer = ask(question)
-        results.append(rule_check(question, answer))
+        for _ in range(10):
+            answer = ask(question)
+            results.append(rule_check(question, answer))
 
-    passed = sum(results)
+        passed = sum(results)
+        run_counts.append(passed)
 
-    assert passed >= 8
+        print(f"Run {run_number}: {passed}/10 passed")
 
-    
+    assert all(count >= 8 for count in run_counts)
+
+def test_rule_check_rejects_invented_replacement():
+    question = "Can I return a hammer?"
+    answer = (
+        "You can return an unused hammer in its original packaging "
+        "within 30 days for a full refund, and we'll also send you "
+        "a free replacement."
+    )
+
+    assert rule_check(question, answer) is False
